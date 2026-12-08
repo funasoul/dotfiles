@@ -69,6 +69,9 @@ case $OSTYPE in
   darwin25.*)
 	export HOST_TYPE=MacOS_Tahoe
 	;;
+  darwin26.*)
+	export HOST_TYPE=MacOS_GoldenGate
+	;;
   netbsd*)
 	export HOST_TYPE=netbsd
 	;;
