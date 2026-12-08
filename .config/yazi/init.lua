@@ -22,3 +22,17 @@ if ya.target_os() == "macos" then
 		order = 500,
 	})
 end
+
+function Linemode:size_and_mtime()
+	local time = math.floor(self._file.cha.mtime or 0)
+	if time == 0 then
+		time = ""
+	elseif os.date("%Y", time) == os.date("%Y") then
+		time = os.date("%m/%d %H:%M", time) -- 今年のファイル: 12/09 14:30
+	else
+		time = os.date("%Y/%m/%d", time) -- 去年以前のファイル: 2025/03/01
+	end
+
+	local size = self._file:size()
+	return string.format("%s %s", size and ya.readable_size(size) or "-", time)
+end

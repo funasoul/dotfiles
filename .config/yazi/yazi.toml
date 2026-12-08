@@ -3,7 +3,8 @@
 ratio = [2, 3, 4]
 sort_by = "mtime"
 sort_reverse = true
-linemode     = "mtime"
+#linemode     = "mtime"
+linemode     = "size_and_mtime"
 show_hidden  = true
 
 [preview]
