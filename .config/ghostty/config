@@ -8,6 +8,9 @@ theme = Catppuccin Mocha
 # Comments start with a `#` and are only valid on their own line.
 # Blank lines are ignored!
 
+# quit Ghostty instance on exit
+quit-after-last-window-closed = true
+
 # avoid wired beavior
 shell-integration-features = no-cursor
 
