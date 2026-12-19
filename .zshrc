@@ -68,7 +68,7 @@ zinit wait lucid atpull"%atclone" atclone"_fix-omz-plugin" \
 # OS specific plugins
 if [[ "$OSTYPE" == "darwin"* ]]; then
   zinit wait lucid atpull"%atclone" atclone"_fix-omz-plugin" \
-    for OMZ::plugins/{macos,macports}
+    for OMZ::plugins/macos
 elif [[ "$OSTYPE" == "linux-gnu" ]]; then
   zinit wait lucid atpull"%atclone" atclone"_fix-omz-plugin" \
     for OMZ::plugins/{ubuntu}
