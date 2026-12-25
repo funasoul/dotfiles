@@ -41,16 +41,6 @@ if [ $# -lt 1 ] || [ ${HOST} = $1 ]; then
 fi
 remotehost=$1
 
-if [[ -f ~/.zshrc ]]; then
-  echo "You already have ~/.zshrc. I will not initialize your environemnt."
-  exit 0
-fi
-
-# sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
-
-# do not use default ~/.zshrc
-rm ~/.zshrc
-
 # execute is_dropbox_running()
 is_dropbox_running
 
@@ -62,9 +52,6 @@ else
   mkdir -p ~/Dropbox/Sync
   rsync -auz ${remotehost}':Dropbox/Sync/.??*' ~/Dropbox/Sync/
   rsync -auz ${remotehost}:Dropbox/Sync/Emacs ~/Dropbox/Sync/
-  rsync -auz ${remotehost}:Dropbox/Sync/mutt ~/Dropbox/Sync/
-  rsync -auz ${remotehost}:Dropbox/Sync/nvim ~/Dropbox/Sync/
-  rsync -auz ${remotehost}:Dropbox/Sync/ranger ~/Dropbox/Sync/
   rsync -auz ${remotehost}:Dropbox/Sync/wombat.style ~/Dropbox/Sync/
   rsync -auz ${remotehost}:Dropbox/Sync/zsh ~/Dropbox/Sync/
   if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -76,14 +63,6 @@ fi
 
 # Create symbolic link
 cd
-foreach i (.agignore .bash_profile .bashrc .exrc .gitconfig .gitignore_global .ideavimrc .inputrc .ispell_english .latexmkrc .muttrc .npmrc .pythonrc.py .screenrc .terminalizer .tmux .tmux.conf .vim .vimrc .vrapperrc .zlogin .zlogout .zshenv .zshrc)
-  ln -s ~/Dropbox/Sync/$i .
-end
 ln -s ~/Dropbox/Sync/zsh/custom/zshrc-funa.zsh .zshrc.funa
-
-mkdir -p ~/.config
-cd ~/.config
-ln -s ~/Dropbox/Sync/nvim .
-ln -s ~/Dropbox/Sync/ranger .
 
 echo "Syncenv done."
