@@ -27,7 +27,7 @@ if [ -d $HOME/.oh-my-zsh ]; then
   echo "Removing $HOME/.oh-my-zsh ..."
   command rm -rf $HOME/.oh-my-zsh
 fi
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh) --unattended"
+# sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh) --unattended"
 
 # rename default config files
 if [ -f $HOME/.zshrc ]; then
