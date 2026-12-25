@@ -71,7 +71,7 @@ else
     rsync -auz ${remotehost}:Dropbox/Sync/com.googlecode.iterm2.plist .
   fi
   echo "Removing unnecessary files."
-  rm '$HOME/Dropbox/Sync/{.zshrc.local,.zsh3rc,.zshrc4.dist,.zshenv4.dist}'
+  rm "$HOME/Dropbox/Sync/{.zshrc.local,.zsh3rc,.zshrc4.dist,.zshenv4.dist}"
 fi
 
 # Create symbolic link
