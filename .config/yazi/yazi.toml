@@ -6,6 +6,7 @@ sort_reverse = true
 #linemode     = "mtime"
 linemode     = "size_and_mtime"
 show_hidden  = true
+sort_dir_first = false
 
 [preview]
 max_width = 1280
